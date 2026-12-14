@@ -159,6 +159,13 @@ jobs:
           done
 
 
+      - name: Make links to other PDFs open in a new window
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdfenv"
+          "$RUNNER_TEMP/pdfenv/bin/pip" install --quiet "pypdf>=7,<8"
+          find docs-en/pdf docs -type f -path "*/pdf/*" -name "*.pdf" -exec "$RUNNER_TEMP/pdfenv/bin/python" scripts/pdf-links-new-window.py {} +
+
+
       - name: Upload EN PDFs as artifact
         uses: actions/upload-artifact@v7
         with:
