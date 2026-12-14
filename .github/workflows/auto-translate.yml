@@ -96,6 +96,11 @@ jobs:
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           GITHUB_TOKEN: ${{ secrets.CROWDIN_GITHUB_TOKEN }}
 
+      - name: Take ownership of Crowdin downloads
+        # The Crowdin action runs in Docker as root, so the translations it downloads
+        # are owned by root and later steps (running as the runner user) can't modify them
+        run: sudo chown -R "$(id -u):$(id -g)" docs
+
          
       - name: Create or Update LibreOffice Config
         run: |
